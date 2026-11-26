@@ -4,6 +4,15 @@ import { CONTACT } from "@/config";
 import { common, footer } from "@/content/fr";
 import type { LegalLink } from "@/content/validated";
 
+/**
+ * Zone de clic des liens : 44 px de haut sous lg (tactile), 24 px au-dessus.
+ * Le texte garde sa place : sous lg, l'écart entre les liens vient de la
+ * zone de clic elle-même ; au-dessus, une marge négative garde la mise en page.
+ */
+const TARGET = "inline-flex min-h-11 items-center lg:-my-0.5 lg:min-h-6";
+const TARGET_SMALL = "inline-flex min-h-11 items-center lg:-my-1 lg:min-h-6";
+const TARGET_LIST = "mt-0 lg:mt-3 lg:space-y-2";
+
 /** Pied de page : contact ; liens légaux seulement si FLAGS.SHOW_LEGAL_LINKS. */
 export const Footer = ({ legalLinks }: { legalLinks: LegalLink[] }) => (
   <footer className="border-t border-border bg-card px-4 pb-10 pt-14">
@@ -20,10 +29,10 @@ export const Footer = ({ legalLinks }: { legalLinks: LegalLink[] }) => (
         <h2 id="pied-nav" className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
           {footer.navTitle}
         </h2>
-        <ul className="mt-3 space-y-2 text-sm">
+        <ul className={`${TARGET_LIST} text-sm`}>
           {footer.nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-foreground transition-colors hover:text-primary">
+              <a href={l.href} className={`${TARGET} text-foreground transition-colors hover:text-primary`}>
                 {l.label}
               </a>
             </li>
@@ -33,11 +42,11 @@ export const Footer = ({ legalLinks }: { legalLinks: LegalLink[] }) => (
 
       <div>
         <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{footer.contactTitle}</h2>
-        <ul className="mt-3 space-y-2 text-sm">
+        <ul className={`${TARGET_LIST} text-sm`}>
           <li>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="inline-flex items-center gap-2 text-foreground transition-colors hover:text-primary"
+              className={`${TARGET} gap-2 text-foreground transition-colors hover:text-primary`}
             >
               <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
               {CONTACT.email}
@@ -46,7 +55,7 @@ export const Footer = ({ legalLinks }: { legalLinks: LegalLink[] }) => (
           <li>
             <a
               href={`tel:${CONTACT.phone}`}
-              className="inline-flex items-center gap-2 text-foreground transition-colors hover:text-primary"
+              className={`${TARGET} gap-2 text-foreground transition-colors hover:text-primary`}
             >
               <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
               {CONTACT.phoneDisplay}
@@ -61,10 +70,10 @@ export const Footer = ({ legalLinks }: { legalLinks: LegalLink[] }) => (
         © {new Date().getFullYear()} {common.brand}
       </p>
       {legalLinks.length > 0 && (
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <ul className="flex flex-wrap gap-x-5 lg:gap-y-2">
           {legalLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="hover:text-primary">
+              <a href={l.href} className={`${TARGET_SMALL} hover:text-primary`}>
                 {l.label}
               </a>
             </li>
