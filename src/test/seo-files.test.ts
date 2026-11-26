@@ -18,3 +18,12 @@ describe("sitemap et robots", () => {
     expect(robots).not.toMatch(/^Disallow:\s*\S/m);
   });
 });
+
+describe("vercel.json", () => {
+  it("ne réécrit que les routes déclarées dans App.tsx : le reste reçoit un 404", () => {
+    const routes = [...read("src/App.tsx").matchAll(/path="([^"*]+)"/g)].map((m) => m[1]);
+    const config = JSON.parse(read("vercel.json")) as { rewrites: { source: string; destination: string }[] };
+    expect(config.rewrites.map((r) => r.source)).toEqual(routes);
+    config.rewrites.forEach((r) => expect(r.destination).toBe("/index.html"));
+  });
+});
